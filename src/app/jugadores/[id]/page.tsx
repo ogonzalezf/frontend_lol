@@ -10,7 +10,9 @@ import {
   Search,
   Users,
   CalendarDays,
+  Swords,
 } from "lucide-react";
+import { ChampionIcon } from "@/components/ui/ChampionIcon";
 
 export default function PlayerProfilePage() {
   const params = useParams();
@@ -118,9 +120,22 @@ export default function PlayerProfilePage() {
             />
 
             <div className="flex justify-between items-start">
-              <h3 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">
-                {champ.champion}
-              </h3>
+              <div className="flex items-center gap-3">
+                <ChampionIcon championName={champ.champion} size={56} />
+                <div>
+
+              <div>
+        <h3 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">
+          {champ.champion}
+        </h3>
+        <div className="text-sm text-slate-500 flex items-center gap-1.5 mt-1 font-medium">
+          <Swords size={16} /> {champ.games_played} Partidas
+        </div>
+      </div>
+
+                </div>
+              </div>
+
               <div className="text-right">
                 <div
                   className={`text-2xl font-black ${champ.win_rate >= 50 ? "text-emerald-400" : "text-red-400"}`}
