@@ -58,6 +58,8 @@ export interface ChampionStat {
 export interface PlayerChampionsResponse {
   status: string;
   player_id: string;
+  player_name: string; // Nuevo
+  team_name: string;
   champion_pool: ChampionStat[];
 }
 
